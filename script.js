@@ -1,4 +1,71 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Automatic 3-month seasonal palette rotation
+  const applySeasonalPalette = () => {
+    const month = new Date().getMonth(); // 0=Jan ... 11=Dec
+    const palettes = {
+      // Dic-Feb: Nude Rosado / Blush (femenina y luminosa)
+      winter: {
+        "--bg": "#f7ece9",
+        "--bg-alt": "#edd9d3",
+        "--surface": "#fffbfa",
+        "--ink": "#2d1b20",
+        "--ink-muted": "#6f535a",
+        "--accent": "#a94d60",
+        "--accent-dark": "#873748",
+        "--accent-soft": "#f4dbe0",
+        "--border": "rgba(45, 27, 32, 0.13)"
+      },
+      // Mar-May: Arena & Verde Salvia (fresca y natural)
+      spring: {
+        "--bg": "#f4f1ea",
+        "--bg-alt": "#e6e3d5",
+        "--surface": "#fdfcf9",
+        "--ink": "#242923",
+        "--ink-muted": "#586156",
+        "--accent": "#5e7a5a",
+        "--accent-dark": "#455c42",
+        "--accent-soft": "#dfe9dc",
+        "--border": "rgba(36, 41, 35, 0.13)"
+      },
+      // Jun-Ago: Nude Melocotón & Terracota Solar (cálida de verano)
+      summer: {
+        "--bg": "#f8efe6",
+        "--bg-alt": "#eedbc9",
+        "--surface": "#fffcf8",
+        "--ink": "#2b1d15",
+        "--ink-muted": "#6d5345",
+        "--accent": "#b8623d",
+        "--accent-dark": "#934929",
+        "--accent-soft": "#f5dfd3",
+        "--border": "rgba(43, 29, 21, 0.13)"
+      },
+      // Sep-Nov: Mocca & Nude Tostado (sofisticada de otoño)
+      autumn: {
+        "--bg": "#f3e9e1",
+        "--bg-alt": "#e5d3c5",
+        "--surface": "#fcf8f5",
+        "--ink": "#261a16",
+        "--ink-muted": "#655048",
+        "--accent": "#8c5243",
+        "--accent-dark": "#6d3d31",
+        "--accent-soft": "#ecd8d1",
+        "--border": "rgba(38, 26, 22, 0.14)"
+      }
+    };
+
+    let season = "winter";
+    if (month >= 2 && month <= 4) season = "spring";
+    else if (month >= 5 && month <= 7) season = "summer";
+    else if (month >= 8 && month <= 10) season = "autumn";
+
+    const root = document.documentElement;
+    Object.entries(palettes[season]).forEach(([prop, val]) => {
+      root.style.setProperty(prop, val);
+    });
+  };
+
+  applySeasonalPalette();
+
   // Mobile nav toggle
   const navToggle = document.getElementById("nav-toggle");
   const siteNav = document.getElementById("site-nav");

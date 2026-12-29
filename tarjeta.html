@@ -122,6 +122,58 @@
       flex-direction: column;
       justify-content: space-between;
       text-align: center;
+      padding: 1.4rem 1.5rem;
+    }
+
+    .qr-tabs {
+      display: inline-flex;
+      gap: 0.4rem;
+      background: var(--bg);
+      padding: 0.3rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin: 0.55rem auto 0.75rem;
+    }
+
+    .qr-tab {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .qr-tab.is-active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .qr-frame {
+      margin: 0 auto 0.75rem;
+      width: 192px;
+      padding: 0.7rem;
+      background: #fffbfa;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(45, 27, 32, 0.08);
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .qr-url {
+      margin: 0 0 0.85rem;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      overflow-wrap: break-word;
     }
 
     .card-head {
@@ -254,57 +306,6 @@
       border-color: var(--accent-dark);
     }
 
-    .qr-tabs {
-      display: inline-flex;
-      gap: 0.4rem;
-      background: var(--bg);
-      padding: 0.3rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      margin: 0.75rem auto 1rem;
-    }
-
-    .qr-tab {
-      font: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: 0;
-      background: transparent;
-      color: var(--ink-muted);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .qr-tab.is-active {
-      background: var(--ink);
-      color: #fff;
-    }
-
-    .qr-frame {
-      margin: 0 auto 1rem;
-      width: 220px;
-      padding: 0.85rem;
-      background: #fffbfa;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 8px 24px rgba(45, 27, 32, 0.08);
-    }
-
-    .qr-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 8px;
-    }
-
-    .qr-url {
-      margin: 0 0 1.1rem;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      word-break: break-all;
-    }
-
     .card-footer-note {
       margin-top: 1.1rem;
       font-size: 0.78rem;
@@ -394,6 +395,19 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      const month = new Date().getMonth();
+      const palettes = {
+        winter: { "--bg": "#f7ece9", "--bg-alt": "#edd9d3", "--surface": "#fffbfa", "--ink": "#2d1b20", "--ink-muted": "#6f535a", "--accent": "#a94d60", "--accent-dark": "#873748", "--accent-soft": "#f4dbe0", "--border": "rgba(45, 27, 32, 0.14)" },
+        spring: { "--bg": "#f4f1ea", "--bg-alt": "#e6e3d5", "--surface": "#fdfcf9", "--ink": "#242923", "--ink-muted": "#586156", "--accent": "#5e7a5a", "--accent-dark": "#455c42", "--accent-soft": "#dfe9dc", "--border": "rgba(36, 41, 35, 0.14)" },
+        summer: { "--bg": "#f8efe6", "--bg-alt": "#eedbc9", "--surface": "#fffcf8", "--ink": "#2b1d15", "--ink-muted": "#6d5345", "--accent": "#b8623d", "--accent-dark": "#934929", "--accent-soft": "#f5dfd3", "--border": "rgba(43, 29, 21, 0.14)" },
+        autumn: { "--bg": "#f3e9e1", "--bg-alt": "#e5d3c5", "--surface": "#fcf8f5", "--ink": "#261a16", "--ink-muted": "#655048", "--accent": "#8c5243", "--accent-dark": "#6d3d31", "--accent-soft": "#ecd8d1", "--border": "rgba(38, 26, 22, 0.14)" }
+      };
+      let season = "winter";
+      if (month >= 2 && month <= 4) season = "spring";
+      else if (month >= 5 && month <= 7) season = "summer";
+      else if (month >= 8 && month <= 10) season = "autumn";
+      Object.entries(palettes[season]).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+
       const card3d = document.getElementById("card-3d");
       const flipBtn = document.getElementById("flip-card-btn");
       const flipBackBtn = document.getElementById("flip-back-btn");
