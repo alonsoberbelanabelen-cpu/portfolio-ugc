@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta de Visita — Ana Belén Alonso · UGC &amp; Redes</title>
+  <meta name="description" content="Tarjeta de visita interactiva con código QR de Ana Belén Alonso, creadora de contenido UGC y gestora de redes sociales en Asturias y toda España.">
+  <meta property="og:title" content="Ana Belén Alonso — Tarjeta de Visita UGC">
+  <meta property="og:description" content="Escanea el QR o guarda mi contacto en un clic. Creadora de contenido UGC &amp; Gestión de Redes Sociales.">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <link rel="icon" type="image/png" href="assets/logo-ana-belen.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7ece9;
+      --bg-alt: #edd9d3;
+      --surface: #fffbfa;
+      --ink: #2d1b20;
+      --ink-muted: #6f535a;
+      --accent: #a94d60;
+      --accent-dark: #873748;
+      --accent-soft: #f4dbe0;
+      --border: rgba(45, 27, 32, 0.14);
+      --shadow: 0 20px 50px rgba(45, 27, 32, 0.14);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: radial-gradient(circle at top left, #fdf6f4 0%, var(--bg) 55%, var(--bg-alt) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 251, 250, 0.8);
+      border: 1px solid var(--border);
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .flip-btn {
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--ink);
+      border: 0;
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .flip-btn:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .card-scene {
+      width: 100%;
+      max-width: 440px;
+      perspective: 1200px;
+    }
+
+    .card-3d {
+      position: relative;
+      width: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 1.75rem 1.5rem;
+      box-shadow: var(--shadow);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--bg-alt);
+    }
+
+    .mini-seal {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+      background: var(--surface);
+      object-fit: cover;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.2rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      line-height: 1.05;
+    }
+
+    .role {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .location-pill {
+      display: inline-block;
+      margin-bottom: 1.1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    .bio-short {
+      margin: 0 0 1.25rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .actions-stack {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1rem;
+      border-radius: 14px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--ink);
+    }
+
+    .action-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .action-btn.is-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .action-btn.is-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .action-btn.is-dark:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .qr-tabs {
+      display: inline-flex;
+      gap: 0.4rem;
+      background: var(--bg);
+      padding: 0.3rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin: 0.75rem auto 1rem;
+    }
+
+    .qr-tab {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .qr-tab.is-active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .qr-frame {
+      margin: 0 auto 1rem;
+      width: 220px;
+      padding: 0.85rem;
+      background: #fffbfa;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(45, 27, 32, 0.08);
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .qr-url {
+      margin: 0 0 1.1rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+
+    .card-footer-note {
+      margin-top: 1.1rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← Volver al portfolio</a>
+    <button type="button" class="flip-btn" id="flip-card-btn" aria-pressed="false">Ver código QR ↻</button>
+  </div>
+
+  <main class="card-scene">
+    <div class="card-3d" id="card-3d">
+      <!-- FRONT -->
+      <section class="card-face card-front" aria-label="Tarjeta de visita frontal">
+        <div class="card-head">
+          <div class="avatar-wrap">
+            <img src="assets/ana-belen-alonso.jpg" alt="Ana Belén Alonso" class="avatar">
+            <img src="assets/logo-ana-belen.png" alt="Sello de marca" class="mini-seal">
+          </div>
+          <div>
+            <p class="eyebrow">Creadora UGC &amp; Redes</p>
+            <h1>Ana Belén Alonso</h1>
+            <p class="role">Vídeos 9:16 · Mascotas · Gestión mensual</p>
+          </div>
+        </div>
+
+        <div class="location-pill">Asturias (Tolinas / Oviedo) · Envíos a toda España</div>
+
+        <p class="bio-short">
+          Contenido cercano con gancho en 2 s para orgánico y Paid Ads. Colaboro con marcas de hogar, belleza, servicios y mascotas (Chloe, Lucas, Elías y Xana).
+        </p>
+
+        <div class="actions-stack">
+          <a href="index.html" class="action-btn is-primary">Ver portfolio completo y muestras</a>
+
+          <div class="btn-row">
+            <button type="button" class="action-btn is-dark" id="save-vcf-btn">Guardar contacto</button>
+            <button type="button" class="action-btn" id="copy-email-card">Copiar email</button>
+          </div>
+
+          <div class="btn-row">
+            <a href="https://www.instagram.com/abogada.en.proceso.ab/" target="_blank" rel="noopener" class="action-btn">Instagram</a>
+            <a href="https://www.tiktok.com/@anina82_" target="_blank" rel="noopener" class="action-btn">TikTok</a>
+          </div>
+
+          <div class="btn-row">
+            <a href="mailto:anabelenalonso.b@gmail.com?subject=Consulta%20UGC" class="action-btn">Enviar email</a>
+            <a href="assets/docs/portafolio-ugc-ana-belen-alonso.pdf" target="_blank" rel="noopener" class="action-btn">Dossier PDF</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BACK (QR) -->
+      <section class="card-face card-back" aria-label="Código QR de la tarjeta">
+        <div>
+          <p class="eyebrow">Escanea para abrir al instante</p>
+          <h2 style="font-family: var(--font-serif); font-size: 1.75rem; margin: 0.15rem 0 0;">Código QR directo</h2>
+
+          <div class="qr-tabs" role="tablist" aria-label="Elegir destino del código QR">
+            <button type="button" class="qr-tab is-active" data-qr="portfolio" role="tab" aria-selected="true">Portfolio Web</button>
+            <button type="button" class="qr-tab" data-qr="tarjeta" role="tab" aria-selected="false">Esta Tarjeta</button>
+          </div>
+
+          <div class="qr-frame">
+            <img id="qr-img" src="assets/qr-portfolio.png" alt="Código QR hacia el portfolio de Ana Belén Alonso">
+          </div>
+
+          <p class="qr-url" id="qr-url-text">https://alonsoberbelanabelen-cpu.github.io/portfolio-ugc/</p>
+        </div>
+
+        <div class="actions-stack">
+          <div class="btn-row">
+            <a id="qr-download-btn" href="assets/qr-portfolio.png" download="QR-Portfolio-Ana-Belen-Alonso.png" class="action-btn is-primary">Descargar QR</a>
+            <button type="button" class="action-btn" id="copy-link-btn">Copiar enlace</button>
+          </div>
+          <button type="button" class="action-btn is-dark" id="flip-back-btn">← Volver a mis datos</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <p class="card-footer-note">Pulsa «Ver código QR ↻» para mostrar el QR en persona o descargarlo.</p>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const card3d = document.getElementById("card-3d");
+      const flipBtn = document.getElementById("flip-card-btn");
+      const flipBackBtn = document.getElementById("flip-back-btn");
+
+      const toggleFlip = () => {
+        const flipped = card3d.classList.toggle("is-flipped");
+        flipBtn.setAttribute("aria-pressed", String(flipped));
+        flipBtn.textContent = flipped ? "Ver datos ↻" : "Ver código QR ↻";
+      };
+
+      flipBtn.addEventListener("click", toggleFlip);
+      flipBackBtn.addEventListener("click", toggleFlip);
+
+      // QR switcher
+      const qrImg = document.getElementById("qr-img");
+      const qrUrlText = document.getElementById("qr-url-text");
+      const qrDownload = document.getElementById("qr-download-btn");
+      const qrMap = {
+        portfolio: {
+          src: "assets/qr-portfolio.png",
+          url: "https://alonsoberbelanabelen-cpu.github.io/portfolio-ugc/",
+          file: "QR-Portfolio-Ana-Belen-Alonso.png"
+        },
+        tarjeta: {
+          src: "assets/qr-tarjeta.png",
+          url: "https://alonsoberbelanabelen-cpu.github.io/portfolio-ugc/tarjeta.html",
+          file: "QR-Tarjeta-Ana-Belen-Alonso.png"
+        }
+      };
+
+      let currentUrl = qrMap.portfolio.url;
+
+      document.querySelectorAll(".qr-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".qr-tab").forEach((t) => {
+            t.classList.remove("is-active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("is-active");
+          tab.setAttribute("aria-selected", "true");
+          const item = qrMap[tab.dataset.qr];
+          qrImg.src = item.src;
+          qrUrlText.textContent = item.url;
+          qrDownload.href = item.src;
+          qrDownload.download = item.file;
+          currentUrl = item.url;
+        });
+      });
+
+      // Copy email
+      const copyEmailBtn = document.getElementById("copy-email-card");
+      copyEmailBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("anabelenalonso.b@gmail.com");
+          copyEmailBtn.textContent = "¡Copiado!";
+          setTimeout(() => { copyEmailBtn.textContent = "Copiar email"; }, 2000);
+        } catch {
+          window.location.href = "mailto:anabelenalonso.b@gmail.com";
+        }
+      });
+
+      // Copy URL
+      const copyLinkBtn = document.getElementById("copy-link-btn");
+      copyLinkBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(currentUrl);
+          copyLinkBtn.textContent = "¡Enlace copiado!";
+          setTimeout(() => { copyLinkBtn.textContent = "Copiar enlace"; }, 2000);
+        } catch {
+          prompt("Copia este enlace:", currentUrl);
+        }
+      });
+
+      // Download vCard (.vcf)
+      const saveVcfBtn = document.getElementById("save-vcf-btn");
+      saveVcfBtn.addEventListener("click", () => {
+        const vcf = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:Alonso;Ana Belén;;;",
+          "FN:Ana Belén Alonso — UGC & Redes",
+          "TITLE:Creadora de Contenido UGC & Gestión de Redes Sociales",
+          "EMAIL;TYPE=INTERNET:anabelenalonso.b@gmail.com",
+          "URL:https://alonsoberbelanabelen-cpu.github.io/portfolio-ugc/",
+          "ADR;TYPE=HOME:;;Asturias;;España",
+          "NOTE:Instagram @abogada.en.proceso.ab | TikTok @anina82_ | UGC Mascotas (Chloe, Lucas, Elías y Xana)",
+          "END:VCARD"
+        ].join("\r\n");
+
+        const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Ana_Belen_Alonso_UGC.vcf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    });
+  </script>
+</body>
+</html>
