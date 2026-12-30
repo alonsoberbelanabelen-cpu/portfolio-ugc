@@ -1157,12 +1157,31 @@ h3 {
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .footer-inner p {
   margin: 0;
+}
+
+.verified-badge-link {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.verified-badge-link:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.verified-badge-img {
+  width: auto;
+  max-width: min(240px, 100%);
+  height: auto;
+  display: block;
 }
 
 /* Lightbox */
